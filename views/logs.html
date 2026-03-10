@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Logs</title>
+    <link rel="stylesheet" href="css/logs.css">
+</head>
+<body>
+    <header>
+        <div id="log-filters">
+            <button data-level="all">All</button>
+            
+            <!-- data-level attributes must correspond to LogLevel enum values -->
+            <button data-level="debug">Debug</button>
+            <button data-level="info">Info</button>
+            <button data-level="warning">Warn</button>
+            <button data-level="error">Error</button>
+        </div>
+    </header>
+    
+    <main id="log-container">
+        <!-- log entries will go here -->
+    </main>
+    
+    <script src="./index.global.js"></script>
+</body>
+</html>

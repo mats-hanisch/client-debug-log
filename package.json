@@ -1,0 +1,48 @@
+{
+  "name": "client-debug-log",
+  "version": "1.0.0",
+  "description": "Lightweight client debug logging server with multiple channels, including a web interface.",
+  "license": "MIT",
+  "type": "module",
+  "types": "./dist/index.d.ts",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "sideEffects": false,
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "typecheck:core": "tsc --project tsconfig.core.json --noEmit",
+    "typecheck:web": "tsc --project tsconfig.web.json --noEmit",
+    "typecheck": "npm run typecheck:core && npm run typecheck:web",
+    "build": "npm run typecheck && tsup",
+    "prepublishOnly": "npm run build"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/node": "^25.3.0",
+    "@types/open": "^6.1.0",
+    "@types/socket.io": "^3.0.1",
+    "@types/ws": "^8.18.1",
+    "tsup": "^8.5.1",
+    "typescript": "^5.9.3"
+  },
+  "dependencies": {
+    "client-debug-log-shared": "^1.2.0",
+    "cors": "^2.8.6",
+    "express": "^5.2.1",
+    "open": "^11.0.0",
+    "socket.io": "^4.8.3",
+    "socket.io-client": "^4.8.3"
+  }
+}
